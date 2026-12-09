@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NP APPS | Useful apps, built with care</title>
+    <meta name="description" content="NP APPS builds practical apps for everyday life and professional tools, including the NP CAD suite.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --accent: #ff6e3a;
+            --accent-dim: #d9592c;
+            --steel: #c9d1d8;
+            --bg: #111316;
+            --text: #ffffff;
+            --muted: #b3b8bd;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            position: relative;
+        }
+
+        /* Isometric tech background, fixed over the whole page */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                radial-gradient(circle at 22% 28%, rgba(255, 110, 58, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 78% 72%, rgba(201, 209, 216, 0.06) 0%, transparent 45%),
+                linear-gradient(30deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(150deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .hero-inner { max-width: 620px; width: 100%; }
+
+        .logo-container {
+            width: 190px;
+            margin: 0 auto 1.6rem auto;
+            filter: drop-shadow(0 0 18px rgba(255, 110, 58, 0.25));
+        }
+        .logo-container img { width: 100%; height: auto; display: block; }
+
+        .wordmark {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: 10px;
+            margin-bottom: 2.2rem;
+            padding-left: 10px;
+        }
+        .wordmark span { color: var(--accent); }
+
+        h2 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .status-badge {
+            display: inline-block;
+            border: 1px solid rgba(255, 110, 58, 0.45);
+            background: rgba(255, 110, 58, 0.05);
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            border-radius: 4px;
+            box-shadow: inset 0 0 10px rgba(255, 110, 58, 0.15);
+        }
+        .scroll-cue {
+            display: block;
+            width: max-content;
+            margin: 3.5rem auto 0;
+            font-size: .75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #5f656b;
+            text-decoration: none;
+        }
+        .scroll-cue:hover { color: var(--accent); }
+        .scroll-cue span { display: block; margin-top: .4rem; font-size: 1rem; }
+
+        /* ---------- SECTIONS ---------- */
+        .section {
+            position: relative;
+            z-index: 2;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 6rem 2rem 0;
+        }
+        .section-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+        .section-intro {
+            max-width: 640px;
+            margin: -1.2rem auto 2.5rem;
+            text-align: center;
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* ---------- CARDS ---------- */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+        .card {
+            background: rgba(24, 27, 31, 0.8);
+            border: 1px solid #22262b;
+            border-radius: 6px;
+            padding: 1.4rem 1.4rem 1.2rem;
+            transition: border-color .2s ease, transform .2s ease;
+        }
+        .card:hover {
+            border-color: rgba(255, 110, 58, 0.6);
+            transform: translateY(-3px);
+        }
+        .card .tag {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--steel);
+            opacity: .7;
+            margin-bottom: .5rem;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: .35rem;
+            letter-spacing: .5px;
+        }
+        .card .desc {
+            font-size: .88rem;
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            min-height: 2.6em;
+        }
+        .card .links a {
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            color: var(--accent);
+            margin-right: 1rem;
+        }
+        .card .links a:hover { text-decoration: underline; }
+        .card .links a.secondary { color: #6f757b; }
+        .card .links a.secondary:hover { color: var(--muted); }
+        .card .soon {
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6f757b;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            position: relative;
+            z-index: 2;
+            margin-top: 6rem;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #1d2024;
+            color: #5f656b;
+            font-size: .8rem;
+            letter-spacing: 1px;
+        }
+        footer a { color: #7d838a; text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="NP APPS" width="300" height="300">
+            </div>
+            <div class="wordmark">NP <span>APPS</span></div>
+
+            <h2>Welcome</h2>
+            <p>We build practical apps for everyday life and professional tools for designers and manufacturers. Clean, focused software that does one job well, respects your time and keeps your data where it belongs.</p>
+
+            <div class="status-badge">
+                Build in progress // First releases incoming
+            </div>
+
+            <a class="scroll-cue" href="#apps">Our apps<span>&darr;</span></a>
+        </div>
+    </header>
+
+    <!-- ================= APPS ================= -->
+    <section class="section" id="apps">
+        <h2 class="section-title">Apps</h2>
+        <p class="section-intro">Our first Android apps are on their way to Google Play. They will be listed here, each with its own privacy policy.</p>
+
+        <div class="cards">
+            <div class="card">
+                <div class="tag">Everyday</div>
+                <h3>Apps for everyone</h3>
+                <div class="desc">Simple tools for daily life: deadlines, subscriptions, shared lists and more.</div>
+                <div class="soon">Coming soon</div>
+            </div>
+            <div class="card">
+                <div class="tag">Productivity</div>
+                <h3>Tools for professionals</h3>
+                <div class="desc">Apps for freelancers, creatives and small businesses, built around real workflows.</div>
+                <div class="soon">Coming soon</div>
+            </div>
+            <div class="card">
+                <div class="tag">CAD to 3D</div>
+                <h3>NP CAD</h3>
+                <div class="desc">A suite of software that turns 2D CAD drawings into 3D models, for many industries.</div>
+                <div class="links">
+                    <a href="https://npcad.pages.dev/">Website</a>
+                    <a class="secondary" href="https://npcad.gumroad.com/">Store</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; NP APPS &nbsp;//&nbsp; <a href="privacy/">Privacy Policy</a> &nbsp;//&nbsp; <a href="terms/">Terms</a>
+    </footer>
+
+</body>
+</html>
