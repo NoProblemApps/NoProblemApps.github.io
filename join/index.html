@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Group invite | NP APPS</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f5f2;color:#1b1f2a;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{max-width:440px;margin:24px;padding:28px;background:#fff;border-radius:20px;box-shadow:0 6px 30px rgba(0,0,0,.08);text-align:center}
+h1{font-size:24px;margin:0 0 8px}p{line-height:1.5;color:#4a5060}
+ol{text-align:left;line-height:1.6;color:#4a5060;padding-left:22px}
+.code{font:600 15px ui-monospace,Menlo,Consolas,monospace;background:#f0eee9;border-radius:12px;padding:12px;word-break:break-all;margin:14px 0}
+button,a.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin:6px}
+button{background:#e9e6df;color:#1b1f2a}a.btn{background:#1b1f2a;color:#fff}
+small{color:#8a8f9c}
+</style>
+</head>
+<body>
+<div class="c">
+<h1 id="t"></h1>
+<p id="s"></p>
+<ol><li id="s1"></li><li id="s2"></li></ol>
+<div class="code" id="code"></div>
+<button id="copy"></button>
+<a class="btn" id="play" href="#"></a>
+<p><small>NP APPS</small></p>
+</div>
+<script>
+const APPS={cartwave:['Cartwave','com.npapps.cartwave'],ferrykin:['Ferrykin','com.npapps.ferrykin'],rotabee:['Rotabee','com.npapps.rotabee']};
+const T={en:["You are invited to a {a} group", "Someone shared a group with you.", "Install {a} from Google Play.", "Open the app, tap \"Join a group\" and paste this link.", "Copy link", "Get it on Google Play", "Copied"]};
+(async()=>{const l0=(navigator.language||'en').slice(0,2).toLowerCase();const g={it:'a',es:'a',pt:'a',fr:'a',de:'a',pl:'a',tr:'a',ru:'b',ja:'b',ko:'c',zh:'c'}[l0];if(g){try{Object.assign(T,await (await fetch('i18n-'+g+'.json')).json())}catch(e){}}
+const q=new URLSearchParams(location.search);const app=APPS[q.get('a')]||['NP APPS',''];
+const l=(navigator.language||'en').slice(0,2).toLowerCase();const L=T[l]||T.en;document.documentElement.lang=T[l]?l:'en';
+const f=s=>s.replace('{a}',app[0]);const link=location.href;
+document.getElementById('t').textContent=f(L[0]);document.getElementById('s').textContent=L[1];
+document.getElementById('s1').textContent=f(L[2]);document.getElementById('s2').textContent=L[3];
+document.getElementById('code').textContent=link;
+const cp=document.getElementById('copy');cp.textContent=L[4];
+cp.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>{cp.textContent=L[6]}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const s=getSelection();s.removeAllRanges();s.addRange(r)})};
+const pl=document.getElementById('play');pl.textContent=L[5];pl.href=app[1]?'https://play.google.com/store/apps/details?id='+app[1]:'https://play.google.com/store/search?q=NP%20APPS&c=apps';
+})();
+</script>
+</body>
+</html>
